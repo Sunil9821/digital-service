@@ -1,0 +1,62 @@
+<div class="feature-card">
+    <p class="title d-inline">Employees List</p>
+    <button type="button" style="float: inline-end; margin-top: -5px;" class="ms-2" (click)="downloadFile()">Download</button>
+    <button type="button" style="float: inline-end; margin-top: -5px;" class="ms-2" (click)="bulkUpload()">Bulk Upload</button>
+    <button type="button" style="float: inline-end; margin-top: -5px;" (click)="addEmployee()">New Employee</button> <!--[routerLink]="['./add-employee']"-->
+    <input type="text" class="form-control search-box" placeholder="Search by name..." (blur)="searchEmployees($event)">
+    <input type="file" [accept]="'.xlsx, .xls, .pdf'" class="form-control search-box" id="upload" #upload style="display:none" (change)="bulkUploadFile($event)">
+    
+    <!-- <div class="mt-2 form"></div> -->
+    <table class="mt-2 table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fullname</th>
+                <th>Role</th>
+                <th>Mobile</th>
+                <th>Email</th>
+                <th>DOJ</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of tableData">
+                <td>{{item.eid}}</td>
+                <td>{{item.firstname}}  {{item.lastname}}</td>
+                <td>{{item.role | titlecase}}</td>
+                <td>{{item.mobile}}</td>
+                <td>{{item.email}}</td>
+                <td>{{item.doj | date:'dd-MMM-yyyy'}}</td>
+                <td><img src="/assets/icons/view.png" alt="" class="mx-2" title="View" (click)="editOrView(item, 'view')"> <img src="/assets/icons/edit.png" alt="" class="mx-2" title="Edit" (click)="editOrView(item, 'edit')"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="pagination" style="display:flex; background:gainsboro; height: 50px; padding: 6px 10px; position: absolute; bottom: 40px; width: 80%;">
+        <nav aria-label="Page navigation example">
+            <ul class="pagination">
+              <li class="page-item">
+                <a class="page-link" (click)="previousPage()" aria-label="Previous">
+                  <span aria-hidden="true">&laquo;</span>
+                </a>
+              </li>
+              <li class="page-item"><a class="page-link" (click)="goToPage(1)">1</a></li>
+              <li class="page-item"><a class="page-link" (click)="goToPage(2)">2</a></li>
+              <li class="page-item"><a class="page-link" (click)="goToPage(3)">3</a></li>
+              <li class="page-item">
+                <a class="page-link" (click)="nextPage()" aria-label="Next">
+                  <span aria-hidden="true">&raquo;</span>
+                </a>
+              </li>
+            </ul>
+        </nav>
+        
+        <div style="display: flex; width: 140px; align-items: flex-start; margin-left: 100px;">
+            <label for="" style="width: 400px; margin-top: 10px; font-size: 14px;">Go To Page:</label>
+            <select class="form-control" (change)="jumpToPage($event)">
+                <option class="form-option" value="1">1</option>
+                <option class="form-option" value="2">2</option>
+            </select>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,90 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import url(assets/scss/table.scss);
+
+[disabled] {
+    opacity: 0.5 !important;
+    cursor: no-drop;
+}
+
+button {
+    background: #6d7ebd;
+    color: white;
+    height: 35px;
+    font-weight: 600;
+    vertical-align: middle;
+    border-radius: 5px !important;
+    width: auto;
+    border: 5px solid #6d7ebd;
+}
+
+.reject {
+    background: red;
+    border: 5px solid red;
+}
+
+img {
+    cursor: pointer;
+    height: 20px;
+    width: 20px;
+}
+
+p {
+    margin: 0px !important;
+}
+
+li {
+    list-style: none;
+}
+
+
+
+
+.astrix {
+    color: red;
+}
+
+.feature-card {
+    // background-color: rgb(247, 245, 245);
+    padding: 10px 20px;
+}
+
+.title {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.error {
+    font-size: 12px;
+    color :red;
+}
+
+.pending {
+    background: lightsteelblue;
+    padding: 3px 10px;
+    border-radius: 5px;
+    text-transform: capitalize;
+    color: black;
+}
+.approved {
+    color: black;
+    background: green;
+    padding: 3px 10px;
+    border-radius: 5px;
+    text-transform: capitalize;
+}
+.rejected {
+    color: black;
+    background: red;
+    padding: 3px 10px;
+    border-radius: 5px;
+    text-transform: capitalize;
+}
+
+.submitted {
+    color: black;
+    background: rgb(151, 239, 245);
+    padding: 3px 10px;
+    border-radius: 5px;
+    text-transform: capitalize;
+}

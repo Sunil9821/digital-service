@@ -1,0 +1,7 @@
+<div class="py-4 px-3">
+    <ul>
+        <li *ngFor="let item of listArray" (click)="routeTo(item)" [routerLink]="[item=='home'?'./dashboard':item]" [ngClass]="{active:this.activeUrl.includes(item)}">
+            <span>{{item | custom : 'transformText' | titlecase}}</span>
+        </li>
+    </ul>
+</div>

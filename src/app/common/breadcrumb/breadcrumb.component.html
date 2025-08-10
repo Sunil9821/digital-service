@@ -1,0 +1,10 @@
+<div class="d-flex align-items-center">
+    <img src="assets/icons/home.png" alt="" class="mb-1" [routerLink]="['./dashboard']">
+    <ng-container *ngIf="breadcrumbArr.length>0">
+        <li *ngFor="let item of breadcrumbArr; last as l">
+            <ng-container *ngIf="(item.label!='home')">
+                <img src="assets/icons/next.png" class="mx-2 mb-1" alt=""> <span [routerLink]="item.url">{{item.label | custom:'transformText' | titlecase}}</span>
+            </ng-container>
+        </li>
+    </ng-container>
+</div>

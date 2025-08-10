@@ -1,0 +1,70 @@
+<div class="feature-card">
+    <p class="title">{{mode | titlecase}} Task</p>
+
+    <div class="mt-2 form" [formGroup]="taskForm">
+        <div class="row">
+            <div class="mt-1 col-md-3">
+                <label for="">Assign To <span class="astrix">*</span> </label>
+                <select name="" id=""  class="form-control" formControlName="assignto">
+                    <option value="" disabled selected>Select</option>
+                    <option *ngFor="let item of employeesList" [value]=item.username>{{item.firstname}} {{item.lastname}}</option>
+                </select>
+            </div>            
+            <div class="mt-1 col-md-3">
+                <label for="">Task Type <span class="astrix">*</span> </label>
+                <select class="form-control" formControlName="tasktype">
+                    <option value="" disabled selected>Select</option>
+                    <option value="new-connection">New Connection</option>
+                    <option value="repair">Repair</option>
+                    <option value="service">Service</option>
+                </select>
+            </div>
+            <div class="mt-1 col-md-3">
+                <label for="">Priority <span class="astrix">*</span> </label>
+                <select class="form-control" formControlName="priority">
+                    <option value="" disabled selected>Select</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+            <div class="mt-1 col-md-3">
+                <label for="">Task Date <span class="astrix">*</span> </label>
+                <input type="date" class="form-control" formControlName="taskdate">
+            </div>
+            <div class="mt-2 col-md-6">
+                <label for="">Description <span class="astrix">*</span> </label>
+                <textarea type="text" class="form-control" formControlName="description"></textarea>
+            </div>
+
+            <ng-container *ngIf="taskData.status=='approved' || taskData.status=='submitted'">
+                <div class="mt-2 col-md-6">
+                    <label for="">Associate Remarks</label>
+                    <textarea type="text" class="form-control" [value]="taskData.remarks"></textarea>
+                </div>
+    
+                <div class="mt-2 col-md-3">
+                    <label for="">Status</label>
+                    <input type="text" class="form-control" [value]="taskData.status">
+                </div>
+    
+                <div class="mt-2 col-md-3">
+                    <label for="">Charge(Rs)</label>
+                    <input type="text" class="form-control" [value]="taskData.charge">
+                </div>
+
+                <div class="mt-2 col-md-6">
+                    <label for="">Incharge Remarks</label>
+                    <textarea type="text" class="form-control" formControlName="inchargeremarks" style="height: 38px;"></textarea>
+                </div>
+            </ng-container>
+        </div>
+
+        <!-- <button *ngIf="(mode!='view' && taskData.status=='pending')" type="button" class="mt-3" [disabled]="!taskForm.valid" (click)="submitTask()">Submit</button> -->
+        <button *ngIf="(mode!='view') && taskData?.status!='submitted'" type="button" class="mt-3" [disabled]="!taskForm.valid" (click)="submitTask()">Submit</button>
+        <div *ngIf="taskData.status=='submitted'">
+            <button type="button" class="mt-3" (click)="approveOrReject('approved')">Approve</button>
+            <button type="button" class="mt-3 mx-3 reject" (click)="approveOrReject('rejected')">Reject</button>
+        </div>
+    </div>
+</div>

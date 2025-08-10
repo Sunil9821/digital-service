@@ -1,0 +1,70 @@
+<div class="feature-card">
+    <p class="title">Update Task</p>
+
+    <div class="mt-2 form" [formGroup]="taskForm">
+        <div class="row">
+            <div class="mt-1 col-md-3">
+                <label for="">Assign</label>
+                <input type="text" class="form-control" formControlName="assigned">
+            </div>
+
+            <div class="mt-1 col-md-3">
+                <label for="">Task Date</label>
+                <input type="date" class="form-control" formControlName="taskdate">
+            </div>
+
+            <div class="mt-1 col-md-3">
+                <label for="">Task Type</label>
+                <select class="form-control" formControlName="tasktype">
+                    <option value="" disabled selected>Select</option>
+                    <option value="new-connection">New Connection</option>
+                    <option value="repair">Repair</option>
+                    <option value="service">Service</option>
+                </select>
+            </div>
+            <div class="mt-1 col-md-3">
+                <label for="">Priority</label>
+                <select class="form-control" formControlName="priority">
+                    <option value="" disabled selected>Select</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+
+            <div class="mt-2 col-md-6">
+                <label for="">Description</label>
+                <textarea type="text" class="form-control" formControlName="description" [disabled]="true"></textarea>
+            </div>
+
+            <div class="mt-2 col-md-6">
+                <label for="">Remarks <span class="astrix">*</span> </label>
+                <textarea type="text" class="form-control" formControlName="remarks"></textarea>
+            </div>
+
+            <div class="mt-2 col-md-3">
+                <label for="">Status <span class="astrix">*</span> </label>
+                <select class="form-control" formControlName="status">
+                    <option value="" disabled selected>Select</option>
+                    <option value="pending">Pending</option>
+                    <option value="on-hold">On Hold</option>
+                    <option value="submitted">Submit</option>
+                    <option value="approved">Approved</option>
+                </select>
+            </div>
+
+            <div class="mt-2 col-md-3">
+                <label for="">Charge(Rs) <span class="astrix">*</span> </label>
+                <input type="text" class="form-control" formControlName="charge">
+            </div>
+            
+            <div class="mt-2 col-md-3">
+                <label for="">Upload Attachment <span class="astrix">*</span> </label>
+                <input type="file" class="form-control" formControlName="attach">
+            </div>
+        </div>
+
+        <button *ngIf="mode!='view'" type="button" class="mt-3" [disabled]="!taskForm.valid" (click)="submitTask()">Submit</button>
+        <!-- <button *ngIf="taskData.status!='approved' || taskData.status!='submitted'" type="button" class="mt-3" [disabled]="!taskForm.valid" (click)="submitTask()">Submit</button> -->
+    </div>
+</div>

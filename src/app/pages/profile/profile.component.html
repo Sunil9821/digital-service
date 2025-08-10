@@ -1,0 +1,54 @@
+<div class="feature-card">
+    <p class="title">Profile</p>
+
+    <!-- <div class="mt-2 form"></div> -->
+    <table class="mt-2 table table-bordered">
+        <tbody>
+            <tr>
+                <td class="key">User ID</td>
+                <td class="value" colspan="3">{{userdata['eid']}}</td>
+            </tr>
+            <tr>
+                <td class="key">Name</td>
+                <td class="value" colspan="3">{{userdata['firstname']}} {{userdata['lastname']}}</td>
+            </tr>
+            <tr>
+                <td class="key">Username</td>
+                <td class="value">{{userdata['username']}}</td>
+                <td class="key">Role</td>
+                <td class="value">{{userdata['role']}}</td>
+            </tr>
+            <tr>
+                <td class="key">Gender</td>
+                <td class="value">{{userdata['gender']}}</td>
+                <td class="key">DOB</td>
+                <td class="value">{{userdata['dob'] | date:'dd-MMM-yyyy'}}</td>
+            </tr>
+            <tr>
+                <td class="key">Mobile</td>
+                <td class="value">{{userdata['mobile']}}</td>
+                <td class="key">Email</td>
+                <td class="value">{{userdata['email']}}</td>
+            </tr>
+            
+            <tr>
+                <td class="key">Martial</td>
+                <td class="value">{{userdata['martial']}}</td>
+                <td class="key">DOJ</td>
+                <td class="value">{{userdata['doj'] | date:'dd-MMM-yyyy'}}</td>
+            </tr>
+
+            <tr>
+                <td class="key">Pancard</td>
+                <td class="value"></td>
+                <td class="key">Aadhar</td>
+                <td class="value">{{userdata['aadhar']}}</td>
+            </tr>
+
+            <tr>
+                <td class="key">Address</td>
+                <td class="value" colspan="3">Mahatma Phule Nagar, A.G Khan Road, Worli, Mumbai-400018</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

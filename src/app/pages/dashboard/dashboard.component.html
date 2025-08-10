@@ -1,0 +1,42 @@
+<div class="feature-card">
+    <p class="title d-inline">Dashboard</p>
+    <button *ngIf="role=='incharge'" type="button" style="float: inline-end; margin-top: -5px;" (click)="addTask()">New Task</button> <!--[routerLink]="['./add-task']"-->
+    <input type="text" class="form-control search-box" placeholder="Search...">
+    
+    <!-- <div class="mt-2 form"></div> -->
+    <table class="mt-2 table table-bordered1">
+        <thead>
+            <tr>
+                <th>Task ID</th>
+                <th>Task Date</th>
+                <th>Assigned To</th>
+                <th>Task Type</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of taskList">
+                <td>{{item.tid}}</td>
+                <td>{{item.taskdate}}</td>
+                <td>{{item.assignto}}</td>
+                <td>{{item.tasktype}}</td>
+                <td>{{item.priority}}</td>
+                <td><span [ngClass]="{'approved':item.status=='approved', 'pending':item.status=='pending', 'rejected':item.status=='rejected', 'submitted':item.status=='submitted'}">{{item.status}}</span></td>
+                <!-- <td [ngClass]="{'approved':'green', 'pending':'red', 'rejected':'blue'}[item['status']]">{{item.status}}</td> -->
+                <td>
+                    <ng-container *ngIf="role=='incharge'">
+                        <img *ngIf="item.status=='approved'" src="/assets/icons/view.png" alt="" class="mx-2" title="View" (click)="editOrView(item, 'view')">
+                        <img *ngIf="item.status!='approved'" src="/assets/icons/edit.png" alt="" class="mx-2" title="Edit" (click)="editOrView(item, 'edit')">
+                        <!-- <img *ngIf="item.status!='completed'" src="/assets/icons/edit.png" alt="" class="mx-2" title="Edit" (click)="editOrView(item, 'edit')"> -->
+                    </ng-container>
+                    <ng-container *ngIf="role=='associate'">
+                        <img *ngIf="item.status!='completed'" src="/assets/icons/edit.png" alt="" class="mx-2" title="Edit" (click)="editOrView(item, 'edit')">
+                        <img *ngIf="item.status=='completed'" src="/assets/icons/view.png" alt="" class="mx-2" title="Edit" (click)="editOrView(item, 'view')">
+                    </ng-container>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

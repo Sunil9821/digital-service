@@ -1,0 +1,18 @@
+.table {
+    border: 2px solid black !important;
+}
+
+th {
+    background-color: #f1f1f1 !important;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+th:last-child {
+    width: 120px;
+}
+
+td {
+    font-size: 14px;
+}
+

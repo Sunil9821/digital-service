@@ -1,0 +1,28 @@
+angular :
+    guard
+    interceptor
+    ng g pipe custom
+    ng g environments
+    
+    npm install bootstrap --save
+    npm install moment --save
+
+angular points cover :
+    debouncing
+    changedetection.push
+
+node.js :
+    express
+    jwt token
+    cors
+    body-parser
+    env
+    nodemon
+    jsonwebtoken
+    multer
+    webpack
+
+node points cover : 
+    build 
+    github repo
+    cicd try
