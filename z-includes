@@ -7,7 +7,7 @@ angular :
     npm install bootstrap --save
     npm install moment --save
 
-angular points cover :
+angular points to cover :
     debouncing
     changedetection.push
 
@@ -21,8 +21,10 @@ node.js :
     jsonwebtoken
     multer
     webpack
+    pg
+    sequelize
 
-node points cover : 
+node points to cover : 
     build 
     github repo
     cicd try
